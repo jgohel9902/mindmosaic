@@ -27,3 +27,24 @@ class Token(BaseModel):
 class LoginRequest(BaseModel):
     email: EmailStr
     password: str
+
+
+class JournalCreate(BaseModel):
+    content: str = Field(min_length=1, max_length=10000)
+    mood_score: int = Field(ge=1, le=10)
+    tags: str = Field(default="", max_length=500)
+
+
+class JournalOut(BaseModel):
+    id: int
+    content: str
+    mood_score: int
+    tags: str
+    sentiment_compound: float
+    sentiment_positive: float
+    sentiment_negative: float
+    sentiment_neutral: float
+    crisis_flag: int
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
