@@ -9,7 +9,7 @@ from datetime import date, datetime, timedelta
 from statistics import mean
 
 from ..models import JournalEntry
-from ..schemas import MoodTrendPoint, TagImpact
+from ..schemas import InsightsResponse, MoodTrendPoint, TagImpact
 
 
 # ---------- helpers ----------
@@ -91,6 +91,17 @@ def tag_impacts(entries: list[JournalEntry], min_occurrences: int = 2) -> list[T
     return impacts
 
 
+def observations(
+    entries: list[JournalEntry],
+    trend: list[MoodTrendPoint],
+    tags: list[TagImpact],
+) -> list[str]:
+    """Plain-language, non-prescriptive observations."""
+    obs: list[str] = []
+
+    if len(entries) < 3:
+        obs.append("Keep journaling — patterns become visible after a few entries.")
+        return obs
 
     # Trend direction
     if len(trend) >= 4:
