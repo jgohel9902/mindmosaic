@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindMosaic — Privacy-first mental health journal</title>
+  <meta name="description" content="An AI-powered journal that helps you spot patterns in your mood, built with privacy in mind." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body class="bg-gradient-to-br from-indigo-50 via-white to-rose-50 min-h-screen">
+  <nav class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="text-2xl">🧩</span>
+      <span class="text-xl font-bold text-slate-800">MindMosaic</span>
+    </div>
+    <div class="flex gap-3">
+      <a href="/login" class="px-4 py-2 text-slate-700 hover:text-indigo-600 font-medium">Log in</a>
+      <a href="/login?mode=register" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-medium">Get started</a>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-6 pt-16 pb-24">
+    <section class="text-center max-w-3xl mx-auto">
+      <h1 class="text-5xl md:text-6xl font-extrabold text-slate-900 leading-tight">
+        See the patterns in your
+        <span class="bg-gradient-to-r from-indigo-600 to-rose-500 bg-clip-text text-transparent">emotional life</span>.
+      </h1>
+      <p class="mt-6 text-lg text-slate-600 leading-relaxed">
+        MindMosaic is a privacy-first journal. Write about your day, rate your mood, and tag what happened —
+        we'll surface the patterns you can't see from the inside. No ads, no selling your data, ever.
+      </p>
+      <div class="mt-8 flex gap-4 justify-center">
+        <a href="/login?mode=register" class="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-semibold shadow-lg shadow-indigo-200">Start journaling free</a>
+        <a href="#how" class="px-6 py-3 text-slate-700 rounded-lg hover:bg-white font-semibold">How it works</a>
+      </div>
+    </section>
+
+    <section id="how" class="mt-24 grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100">
+        <div class="text-3xl mb-3">✍️</div>
+        <h3 class="font-bold text-slate-900 text-lg">Write freely</h3>
+        <p class="text-slate-600 mt-2">A minimal editor. Rate your mood 1–10, tag what happened, done in under a minute.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100">
+        <div class="text-3xl mb-3">📊</div>
+        <h3 class="font-bold text-slate-900 text-lg">Spot the patterns</h3>
+        <p class="text-slate-600 mt-2">Automatic sentiment analysis + tag impact scores show what helps vs. hurts.</p>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100">
+        <div class="text-3xl mb-3">🔒</div>
+        <h3 class="font-bold text-slate-900 text-lg">Private by design</h3>
+        <p class="text-slate-600 mt-2">Self-hostable, encrypted passwords, no third-party trackers. Your data stays yours.</p>
+      </div>
+    </section>
+
+    <section class="mt-24 text-center">
+      <p class="text-sm text-slate-500">
+        If you're in crisis, please reach out to
+        <a href="https://988lifeline.org/" class="text-indigo-600 underline">988 Lifeline</a>
+        or a
+        <a href="https://www.iasp.info/resources/Crisis_Centres/" class="text-indigo-600 underline">helpline near you</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-6 py-8 text-center text-sm text-slate-500 border-t border-slate-100">
+    Built with FastAPI · SQLite · VADER sentiment · Chart.js — open source on
+    <a class="text-indigo-600 underline" href="https://github.com/jgohel9902/mindmosaic">GitHub</a>
+  </footer>
+</body>
+</html>
